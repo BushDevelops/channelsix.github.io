@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Channel Six News</title>
+  <meta name="description" content="About Channel Six News, the newsroom covering the NBTF facility, its lawsuits, protests and the people involved." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://channelsixnews.pages.dev/about/" />
+  <meta property="og:title" content="About Channel Six News" />
+  <meta property="og:description" content="The newsroom covering the NBTF facility, its lawsuits, protests and the people involved." />
+  <meta property="og:image" content="https://channelsixnews.pages.dev/Reports/interview003/interview003.png" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F8F9FA; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111; display: flex; flex-direction: column; align-items: center; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    .ArticleContainer { width: 100%; max-width: 900px; padding: 56px 24px 80px; display: flex; flex-direction: column; gap: 28px; }
+    .Topic { font-size: 22px; font-weight: 700; color: #0F172A; text-transform: uppercase; letter-spacing: .5px; }
+    .Headline { font-size: 44px; font-weight: 900; line-height: 1.15; color: #0F172A; letter-spacing: -1px; }
+    .Lead { font-size: 20px; line-height: 1.6; color: #334155; }
+    .Body p { font-size: 17px; line-height: 1.75; color: #334155; }
+    .Body p + p { margin-top: 16px; }
+    .Section { border-top: 1px solid #E2E8F0; padding-top: 28px; }
+    .SectionTitle { font-size: 15px; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 16px; }
+    .Beats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .Beat { display: block; background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; text-decoration: none; color: inherit; transition: transform .2s ease, border-color .2s ease; }
+    .Beat:hover { transform: translateY(-3px); border-color: #93C5FD; }
+    .Beat h3 { font-size: 17px; font-weight: 800; color: #0F172A; margin-bottom: 6px; }
+    .Beat p { font-size: 14px; line-height: 1.55; color: #475569; }
+    .Staff { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; display: flex; align-items: center; gap: 14px; }
+    .Avatar { width: 44px; height: 44px; border-radius: 50%; background: #2563EB; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .Staff strong { display: block; color: #0F172A; font-size: 16px; }
+    .Staff span { color: #475569; font-size: 14px; }
+    .Cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .Btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; }
+    .BtnPrimary { background: #2563EB; color: #fff; }
+    .BtnPrimary:hover { background: #1D4ED8; }
+    .BtnGhost { background: #fff; color: #0F172A; border: 1px solid #CBD5E1; }
+    .BtnGhost:hover { border-color: #2563EB; color: #2563EB; }
+    @media (max-width: 768px) {
+      .Headline { font-size: 32px; }
+      .Lead { font-size: 18px; }
+      .Beats { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="/site.css" />
+</head>
+<body>
+  <header class="Header1">
+    <a href="/" class="ChannelSix">Channel Six <span>News</span></a>
+    <nav class="Nav">
+      <a href="/about/" aria-current="page">About</a>
+      <a href="https://bush.is-a.dev/contact.html">Contact</a>
+      <a href="/SignIn/">Sign In</a>
+    </nav>
+  </header>
+
+  <main class="ArticleContainer">
+    <div class="Topic">About us</div>
+    <h1 class="Headline">Reporting from outside the NBTF gates.</h1>
+    <p class="Lead">Channel Six News covers the Nuclear Bomb Testing Facility: what happens inside it, the people who work there, and the people fighting against it.</p>
+
+    <div class="Body">
+      <p>Our reporters go on site to document raids, protests and incidents as they happen. We sit down with everyone involved, from the Facility Director and Special Task Force operatives to members of the Rebellion, so readers can hear each side in their own words.</p>
+      <p>When we believe people are being put in danger, we act on it. Channel Six News Corp. has filed legal action against Pyrowh Corporation and NBTF administration over facility conditions and human rights concerns, and we publish every document in full.</p>
+    </div>
+
+    <section class="Section">
+      <h2 class="SectionTitle">What we cover</h2>
+      <div class="Beats">
+        <a class="Beat" href="/Reports/Protester001/">
+          <h3>Field reports</h3>
+          <p>On-the-ground coverage of raids, protests and incidents at the facility.</p>
+        </a>
+        <a class="Beat" href="/Reports/interview001/">
+          <h3>Interviews</h3>
+          <p>Full conversation logs with the Rebellion, NBTF leadership and security.</p>
+        </a>
+        <a class="Beat" href="/Reports/LAWSUIT002/">
+          <h3>Legal</h3>
+          <p>Our case against Pyrowh Corp &amp; NBTF, from first letter to court summons.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="Section">
+      <h2 class="SectionTitle">Newsroom</h2>
+      <div class="Staff">
+        <div class="Avatar">B</div>
+        <div>
+          <strong>BushDev</strong>
+          <span>News Executive &amp; reporter on site</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="Section">
+      <h2 class="SectionTitle">Join the conversation</h2>
+      <p class="Body" style="font-size:17px;line-height:1.7;color:#334155;margin-bottom:18px;">Create an account to like reports and comment on our coverage, or get in touch with a tip.</p>
+      <div class="Cta">
+        <a class="Btn BtnPrimary" href="/SignIn/">Sign in or sign up</a>
+        <a class="Btn BtnGhost" href="https://bush.is-a.dev/contact.html">Contact us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="SiteFooter">
+    <div class="SiteFooterInner">
+      <span><strong>Channel Six News</strong> &copy; 2026</span>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="https://bush.is-a.dev/contact.html">Contact</a>
+        <a href="/SignIn/">Sign In</a>
+      </nav>
+      <span class="SiteFooterNote">Channel Six News is a fictional newsroom. All people, companies and events are part of a story world created by BushDev.</span>
+    </div>
+  </footer>
+</body>
+</html>

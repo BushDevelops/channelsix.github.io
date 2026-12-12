@@ -25,10 +25,16 @@
     .StatusMessage { margin-top: 14px; font-size: 14px; text-align: center; color: #dc2626; display: none; }
     .StatusSuccess { color: #16a34a; }
   </style>
+  <link rel="stylesheet" href="/site.css" />
 </head>
 <body>
   <header class="Header1">
-    <a href="/" class="ChannelSix">Channel Six</a>
+    <a href="/" class="ChannelSix">Channel Six <span>News</span></a>
+    <nav class="Nav">
+      <a href="/about/">About</a>
+      <a href="https://bush.is-a.dev/contact.html">Contact</a>
+      <a href="/SignIn/" aria-current="page">Sign In</a>
+    </nav>
   </header>
   <div class="AuthCard">
     <h2 id="formTitle">Sign In</h2>
@@ -126,5 +132,18 @@
       }
     });
   </script>
+
+  <footer class="SiteFooter">
+    <div class="SiteFooterInner">
+      <span><strong>Channel Six News</strong> &copy; 2026</span>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="https://bush.is-a.dev/contact.html">Contact</a>
+        <a href="/SignIn/">Sign In</a>
+      </nav>
+      <span class="SiteFooterNote">Channel Six News is a fictional newsroom. All people, companies and events are part of a story world created by BushDev.</span>
+    </div>
+  </footer>
 </body>
 </html>

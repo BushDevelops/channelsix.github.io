@@ -7,7 +7,7 @@
 
   <!-- Discord & Open Graph / Facebook -->
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://bush.is-a.dev/ChannelSixNews/Reports/LAWSUIT001/" />
+  <meta property="og:url" content="https://channelsixnews.pages.dev/Reports/LAWSUIT001/" />
   <meta property="og:title" content="LAWSUIT001: Letter of Intent to Sue Pyrowh Corporation & NBTF" />
   <meta property="og:description" content="Channel Six News Corp. formally notifies Pyrowh Corporation and the Nuclear Bomb Testing Facility of intent to initiate legal proceedings concerning human rights violations." />
   <meta name="theme-color" content="#2563EB" />
@@ -371,14 +371,15 @@
       .LegalDoc { padding: 28px 20px; }
     }
   </style>
+  <link rel="stylesheet" href="/site.css" />
 </head>
 <body>
 
    <header class="Header1">
-    <a href="/" class="ChannelSix">Channel Six</a>
+    <a href="/" class="ChannelSix">Channel Six <span>News</span></a>
     <nav class="Nav">
       <a href="/about/">About</a>
-      <a href="https://bush.is-a.dev/Contact/">Contact</a>
+      <a href="https://bush.is-a.dev/contact.html">Contact</a>
       <a href="/SignIn/">Sign In</a>
     </nav>
   </header>
@@ -539,10 +540,10 @@
         userHeader.appendChild(label);
       } else {
         userHeader.innerHTML = `
-          <span><a href="https://bush.is-a.dev/ChannelSixNews/SignIn/" style="color:#2563EB;font-weight:600;text-decoration:none;">Sign in</a> to join the conversation</span>
+          <span><a href="/SignIn/" style="color:#2563EB;font-weight:600;text-decoration:none;">Sign in</a> to join the conversation</span>
         `;
         submitBtn.textContent = 'Sign In to Comment';
-        submitBtn.onclick = () => { window.location.href = 'https://bush.is-a.dev/ChannelSixNews/SignIn/'; };
+        submitBtn.onclick = () => { window.location.href = '/SignIn/'; };
       }
 
       await loadComments();
@@ -642,5 +643,18 @@
 
     init();
   </script>
+
+  <footer class="SiteFooter">
+    <div class="SiteFooterInner">
+      <span><strong>Channel Six News</strong> &copy; 2026</span>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="https://bush.is-a.dev/contact.html">Contact</a>
+        <a href="/SignIn/">Sign In</a>
+      </nav>
+      <span class="SiteFooterNote">Channel Six News is a fictional newsroom. All people, companies and events are part of a story world created by BushDev.</span>
+    </div>
+  </footer>
 </body>
 </html>

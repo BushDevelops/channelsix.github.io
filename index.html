@@ -299,16 +299,31 @@
         height: 200px;
       }
     }
+
+    /* Fill the gap when the last row isn't full: last card stretches */
+    .Card-Subtitle { color: #475569; }
+    .ReportsGrid > .Card:last-child:nth-child(3n+2) { grid-column: span 2; }
+    .ReportsGrid > .Card:last-child:nth-child(3n+2) .Card-Image { height: 320px; }
+    @media (max-width: 1024px) {
+      .ReportsGrid > .Card:last-child:nth-child(3n+2) { grid-column: auto; }
+      .ReportsGrid > .Card:last-child:nth-child(2n+1) { grid-column: span 2; }
+    }
+    @media (max-width: 768px) {
+      .ReportsGrid > .Card:last-child:nth-child(n) { grid-column: auto; }
+      .ReportsGrid > .Card:last-child .Card-Image { height: 200px; }
+      .ReportsSection { padding-bottom: 64px; }
+    }
   </style>
+  <link rel="stylesheet" href="/site.css" />
 </head>
 <body>
   <div class="Desktop">
     <!-- Blue Header -->
     <header class="Header1">
-      <a href="/" class="ChannelSix">Channel Six</a>
+      <a href="/" class="ChannelSix">Channel Six <span>News</span></a>
       <nav class="Nav">
         <a href="/about/">About</a>
-        <a href="https://bush.is-a.dev/Contact/">Contact</a>
+        <a href="https://bush.is-a.dev/contact.html">Contact</a>
         <a href="/SignIn/">Sign In</a>
       </nav>
     </header>
@@ -403,5 +418,18 @@
       </div>
     </section>
   </div>
+
+  <footer class="SiteFooter">
+    <div class="SiteFooterInner">
+      <span><strong>Channel Six News</strong> &copy; 2026</span>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="https://bush.is-a.dev/contact.html">Contact</a>
+        <a href="/SignIn/">Sign In</a>
+      </nav>
+      <span class="SiteFooterNote">Channel Six News is a fictional newsroom. All people, companies and events are part of a story world created by BushDev.</span>
+    </div>
+  </footer>
 </body>
 </html>
