@@ -1,29 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LAWSUIT003: NOTICE OF VOLUNTARY DISMISSAL - Channel Six News</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Channel Six News</title>
 
   <!-- Discord & Open Graph / Facebook -->
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://channelsixnews.pages.dev/Reports/LAWSUIT003/">
-  <meta property="og:title" content="NOTICE OF VOLUNTARY DISMISSAL">
-  <meta property="og:description" content="Channel Six News Corp. voluntarily dismisses Civil Action No. 26-CV-0517 against Pyrowh Corporation without prejudice.">
-  <meta name="theme-color" content="#2563EB">
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://channelsixnews.pages.dev/" />
+  <meta property="og:title" content="Channel Six News" />
+  <meta property="og:description" content="Channel Six News — Breaking coverage on the NBTF facility lawsuit, civilian protests, and exclusive interviews." />
+  <meta property="og:image" content="https://channelsixnews.pages.dev/Reports/interview003/interview003.png" />
+  <meta property="og:image:width" content="1072" />
+  <meta property="og:image:height" content="612" />
+  <meta name="theme-color" content="#2563EB" />
 
   <!-- Twitter Meta Tags -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="NOTICE OF VOLUNTARY DISMISSAL">
-  <meta name="twitter:description" content="Channel Six News Corp. voluntarily dismisses Civil Action No. 26-CV-0517 against Pyrowh Corporation without prejudice.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Channel Six News" />
+  <meta name="twitter:description" content="Channel Six News — Breaking coverage on the NBTF facility lawsuit, civilian protests, and exclusive interviews." />
+  <meta name="twitter:image" content="https://channelsixnews.pages.dev/Reports/interview003/interview003.png" />
 
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet">
-
-  <!-- Supabase JS Client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -33,17 +34,22 @@
     }
 
     body {
-      background-color: #F8F9FA;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #FFFFFF;
       color: #111;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Full-width header matching index.html */
+    .Desktop {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Blue Header Bar */
     .Header1 {
       width: 100%;
       padding: 24px 64px;
@@ -54,23 +60,25 @@
     }
 
     .ChannelSix {
-      color: white;
-      font-size: 40px;
-      font-weight: 700;
+      color: #EFF6FF;
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.1;
       text-decoration: none;
-      letter-spacing: -0.5px;
+      letter-spacing: -1px;
     }
 
     .Nav {
       display: flex;
-      gap: 32px;
       align-items: center;
+      gap: 40px;
     }
 
     .Nav a {
       color: white;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 500;
+      text-transform: capitalize;
       text-decoration: none;
       transition: opacity 0.2s;
     }
@@ -79,547 +87,349 @@
       opacity: 0.8;
     }
 
-    /* Article layout */
-    .ArticleContainer {
+    /* Headlines Section */
+    .HeadlinesContainer {
       width: 100%;
-      max-width: 900px;
-      padding: 48px 24px 80px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
+      max-width: 1280px;
+      padding: 0 64px;
+      margin-top: 56px;
     }
 
-    /* Reactions Bar */
-    .ReactionsBar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 4px 0 12px;
-      border-bottom: 1px solid #E2E8F0;
-    }
-
-    .ReactionBtn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 20px;
-      padding: 8px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #4B5563;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
-
-    .ReactionBtn:hover {
-      border-color: #CBD5E1;
-      background: #F1F5F9;
-    }
-
-    .ReactionBtn.active {
-      background: #EFF6FF;
-      border-color: #2563EB;
-      color: #2563EB;
-    }
-
-    .ReactionBtn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    .Topic {
-      font-size: 22px;
-      font-weight: 700;
-      color: #0F172A;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .Headline {
-      font-size: 38px;
-      font-weight: 800;
-      line-height: 1.2;
-      color: #0F172A;
-      letter-spacing: -0.5px;
-    }
-
-    /* Formal Legal Document Sheet */
-    .LegalDoc {
-      background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      border-radius: 12px;
-      padding: 48px 48px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-      line-height: 1.75;
-      font-size: 16px;
-      color: #1E293B;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .DocHeader {
-      text-align: center;
-      border-bottom: 2px solid #0F172A;
-      padding-bottom: 20px;
-      margin-bottom: 8px;
-    }
-
-    .DocTitle {
-      font-size: 26px;
+    .HeadlinesToday {
+      font-size: 52px;
       font-weight: 900;
-      letter-spacing: 1.5px;
+      line-height: 1.15;
+      letter-spacing: -1px;
       color: #0F172A;
-      text-transform: uppercase;
+      margin-bottom: 28px;
     }
 
-    .DocSubtitle {
-      font-size: 14px;
-      color: #64748B;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-top: 4px;
-    }
-
-    .AddressBlock {
-      font-size: 15px;
-      line-height: 1.5;
-      color: #334155;
-    }
-
-    .AddressBlock strong {
-      color: #0F172A;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .DocSubject {
-      font-weight: 800;
-      font-size: 17px;
-      color: #0F172A;
-      padding: 12px 0;
-      border-top: 1px solid #E2E8F0;
-      border-bottom: 1px solid #E2E8F0;
-    }
-
-    .DocSalutation {
-      font-weight: 700;
-      color: #0F172A;
-      margin-top: 4px;
-    }
-
-    .DocParagraph {
-      text-align: justify;
-      color: #334155;
-    }
-
-    .DocSignature {
-      margin-top: 24px;
-      line-height: 1.5;
-    }
-
-    .DocSignature strong {
-      color: #0F172A;
-      font-size: 18px;
-      display: block;
-      margin-top: 8px;
-    }
-
-    /* Comments Section */
-    .CommentsSection {
-      margin-top: 32px;
-      padding-top: 32px;
-      border-top: 2px solid #E2E8F0;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .CommentsTitle {
-      font-size: 24px;
-      font-weight: 800;
-      color: #0F172A;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .CommentsCount {
-      font-size: 20px;
-      font-weight: 600;
-      color: #64748B;
-    }
-
-    .CommentBox {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .CommentHeaderStatus {
-      font-size: 14px;
-      color: #64748B;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .AvatarDot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #2563EB;
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    .CommentTextarea {
-      width: 100%;
-      min-height: 80px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 15px;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      resize: vertical;
-      background: #FFFFFF;
-      color: #0F172A;
-    }
-
-    .CommentTextarea:focus {
-      outline: none;
-      border-color: #2563EB;
-    }
-
-    .CommentSubmitRow {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .CommentSubmitBtn {
-      background: #2563EB;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 20px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .CommentSubmitBtn:hover {
-      background: #1D4ED8;
-    }
-
-    .CommentsList {
+    /* Original Base Card */
+    .Card {
+      border-radius: 14px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      margin-top: 8px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease;
     }
 
-    .CommentItem {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      padding: 16px 20px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    .Card:hover {
+      transform: translateY(-4px);
     }
 
-    .CommentHeader {
+    .Card-Image {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    /* Clean Lawsuit Document Thumbnail */
+    .DocThumbnail {
+      width: 100%;
+      height: 240px;
+      background: #F8FAFC;
+      border-radius: 14px;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .DocThumbnailHeader {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .DocThumbnailTitle {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.3;
+    }
+
+    .DocThumbnailLines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .DocThumbnailLine {
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 3px;
+    }
+
+    .DocThumbnailFooter {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 13px;
-      color: #64748B;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 8px;
     }
 
-    .CommentUsername {
+    .Card-Text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .Card-Title {
+      font-size: 22px;
       font-weight: 700;
+      line-height: 1.35;
       color: #0F172A;
-      font-size: 15px;
     }
 
-    .CommentBody {
-      font-size: 15px;
+    .Card-Subtitle {
+      color: #64748B;
+      font-size: 16px;
+      font-weight: 400;
       line-height: 1.5;
-      color: #334155;
-      white-space: pre-wrap;
-      word-break: break-word;
+    }
+
+    /* Wide Headline Card */
+    .Card-Wide {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .Card-Wide .DocThumbnail,
+    .Card-Wide .Card-Image {
+      height: 280px;
+    }
+
+    .Card-Wide .Card-Title {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.5px;
+    }
+
+    .Card-Wide .Card-Subtitle {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* News Reports Section */
+    .ReportsSection {
+      width: 100%;
+      max-width: 1280px;
+      padding: 0 64px 100px;
+      border-top: 2px solid #F1F5F9;
+      margin-top: 64px;
+      padding-top: 48px;
+    }
+
+    .ReportsHeading {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #0F172A;
+      margin-bottom: 32px;
+    }
+
+    .ReportsGrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .Card-Wide {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .Card-Wide .DocThumbnail,
+      .Card-Wide .Card-Image {
+        height: 240px;
+      }
+      .Card-Wide .Card-Title {
+        font-size: 28px;
+      }
+      .ReportsGrid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 768px) {
-      .Header1 { padding: 20px 24px; }
-      .ChannelSix { font-size: 34px; }
-      .Nav { gap: 16px; }
-      .Headline { font-size: 30px; }
-      .LegalDoc { padding: 28px 20px; }
+      .Header1 {
+        padding: 20px 24px;
+      }
+      .ChannelSix {
+        font-size: 36px;
+      }
+      .Nav {
+        gap: 20px;
+      }
+      .HeadlinesContainer,
+      .ReportsSection {
+        padding: 0 24px;
+      }
+      .HeadlinesToday {
+        font-size: 38px;
+      }
+      .ReportsHeading {
+        font-size: 30px;
+      }
+      .ReportsGrid {
+        grid-template-columns: 1fr;
+      }
+      .Card-Wide .Card-Title {
+        font-size: 24px;
+      }
+      .Card-Image,
+      .DocThumbnail {
+        height: 200px;
+      }
+    }
+
+    /* Fill the gap when the last row isn't full: last card stretches */
+    .Card-Subtitle { color: #475569; }
+    .ReportsGrid > .Card:last-child:nth-child(3n+2) { grid-column: span 2; }
+    .ReportsGrid > .Card:last-child:nth-child(3n+2) .Card-Image { height: 320px; }
+    @media (max-width: 1024px) {
+      .ReportsGrid > .Card:last-child:nth-child(3n+2) { grid-column: auto; }
+      .ReportsGrid > .Card:last-child:nth-child(2n+1) { grid-column: span 2; }
+    }
+    @media (max-width: 768px) {
+      .ReportsGrid > .Card:last-child:nth-child(n) { grid-column: auto; }
+      .ReportsGrid > .Card:last-child .Card-Image { height: 200px; }
+      .ReportsSection { padding-bottom: 64px; }
     }
   </style>
-<style id="studio-design-styles">:root{--studio-color-ink:oklch(0.2 0.02 260);--studio-color-paper:oklch(1 0 0);--studio-color-blue:oklch(0.55 0.2 260);--studio-color-gold:oklch(0.78 0.16 85);--studio-color-red:oklch(0.58 0.23 27);--studio-color-green:oklch(0.56 0.15 150);}body{}.ArticleContainer,.HeadlinesContainer,.ReportsSection{max-width:1280px}.StudioCustomElements{width:100%;max-width:1280px;margin:32px auto;padding:24px;display:flex;flex-direction:column;gap:24px}.StudioElement{max-width:100%;overflow-wrap:anywhere}.StudioElement p{white-space:pre-wrap}.StudioElement img,.StudioElement video{display:block;width:100%;max-height:720px;object-fit:contain}.StudioElement hr{border:0;border-top:2px solid var(--studio-color-ink)}.StudioShape{height:140px;background:var(--studio-color-blue)}.StoryVideo{display:block;width:100%;max-height:650px;margin-bottom:24px}.Card video{object-fit:cover} [data-design-id]{letter-spacing:0}</style></head>
+  <link rel="stylesheet" href="/site.css" />
+</head>
 <body>
+  <div class="Desktop">
+    <!-- Blue Header -->
+    <header class="Header1">
+      <a href="/" class="ChannelSix">Channel Six <span>News</span></a>
+      <nav class="Nav">
+        <a href="/about/">About</a>
+        <a href="https://bush.is-a.dev/contact.html">Contact</a>
+        <a href="/SignIn/">Sign In</a>
+      </nav>
+    </header>
 
-  <header class="Header1">
-    <a href="/" class="ChannelSix" data-design-id="element-0">Channel Six</a>
-    <nav class="Nav">
-      <a href="/about/">About</a>
-      <a href="/Contact/">Contact</a>
-      <a href="/SignIn/">Sign In</a>
-    </nav>
-  </header>
+    <!-- Top Section: Headlines Today -->
+    <section class="HeadlinesContainer">
+      <h1 class="HeadlinesToday">HEADLINES TODAY</h1>
 
-  <main class="ArticleContainer">
-    <div class="Topic" data-design-id="element-1">Topic: Legal / Investigation</div>
-
-    <h1 class="Headline" data-design-id="element-2">NOTICE OF VOLUNTARY DISMISSAL</h1>
-
-    <div class="ReactionsBar">
-      <button class="ReactionBtn" id="likeBtn">
-        <svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
-        <span>0 Likes</span>
-      </button>
-      <button class="ReactionBtn" id="dislikeBtn">
-        <svg viewBox="0 0 24 24"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.37-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-        <span>0 Dislikes</span>
-      </button>
-    </div>
-
-    <!-- Official Legal Document Card -->
-    <article class="LegalDoc">
-      <div class="DocHeader">
-        <div class="DocTitle" data-design-id="element-3">Notice of Voluntary Dismissal Pursuant to F.R.C.P. 41(a)(1)(A)(i)</div>
-        <div class="DocSubtitle" data-design-id="element-4">Civil Action No. 26-CV-0517 | United States District Court, District of Nevada</div>
-      </div>
-
-      <div class="AddressBlock" data-design-id="element-5">
-        <strong>From:</strong>
-        Channel Six News Corp.<br>1427 Channel Six Road<br>Black Mesa Desert, Nevada 87019<br>United States<br>
-        <br>
-        <em>December 14, 2026</em>
-      </div>
-
-      <div class="AddressBlock" data-design-id="element-6">
-        <strong>To:</strong>
-        [DEFENDANT]<br>[Address line]<br>[City, State ZIP]<br>United States
-      </div>
-
-      <div class="DocSubject" data-design-id="element-7">
-        Voluntary Dismissal of Civil Action No. 26-CV-0517
-      </div>
-
-      <div class="DocSalutation" data-design-id="element-8">
-        To the United States District Court:
-      </div>
-
-      <p class="DocParagraph" data-design-id="element-9">
-        Pursuant to Federal Rule of Civil Procedure 41(a)(1)(A)(i), Channel Six News Corp. hereby gives notice that this action is voluntarily dismissed.
-      </p>
-
-      <p class="DocParagraph" data-design-id="element-10">
-        The defendant, Pyrowh Corporation, has not served an answer or a motion for summary judgment in this action.
-      </p>
-
-      <p class="DocParagraph" data-design-id="element-11">
-        Accordingly, the plaintiff hereby dismisses this action without prejudice.
-      </p>
-
-      <div class="DocSignature" data-design-id="element-12">
-        Sincerely,<br>
-        <strong>John Bush</strong>
-        News Executive<br>Channel Six News Corp.
-      </div>
-    </article>
-
-    <section class="CommentsSection">
-      <div class="CommentsTitle">
-        Reader Comments
-        <span class="CommentsCount" id="commentCount">(0)</span>
-      </div>
-
-      <div class="CommentBox">
-        <div class="CommentHeaderStatus" id="commentUserHeader">
-          <span>Loading sign in status...</span>
+      <!-- Wide Lead Headline: LAWSUIT002 -->
+      <a href="Reports/LAWSUIT002/" class="Card Card-Wide">
+        <div class="DocThumbnail">
+          <div class="DocThumbnailHeader">District Court of Nevada &bull; Summons</div>
+          <div class="DocThumbnailTitle">SUMMONS IN A CIVIL ACTION: CASE NO. 26-CV-0517</div>
+          <div class="DocThumbnailLines">
+            <div class="DocThumbnailLine" style="width: 85%;"></div>
+            <div class="DocThumbnailLine" style="width: 100%;"></div>
+            <div class="DocThumbnailLine" style="width: 70%;"></div>
+          </div>
+          <div class="DocThumbnailFooter">
+            <span>Demand: $5,000,000 USD</span>
+            <span>Oct 2, 2026</span>
+          </div>
         </div>
-        <textarea id="commentInput" class="CommentTextarea" placeholder="Share your thoughts on this lawsuit..."></textarea>
-        <div class="CommentSubmitRow">
-          <button id="postCommentBtn" class="CommentSubmitBtn">Post Comment</button>
+        <div class="Card-Text">
+          <h2 class="Card-Title">Official Court Summons Served: Channel Six News Corp. v. Pyrowh Corp &amp; NBTF</h2>
+          <p class="Card-Subtitle">The U.S. District Court for the District of Nevada has issued a formal summons requiring Pyrowh Corporation and NBTF administration to respond within 21 days concerning human rights violations and dangerous facility conditions.</p>
         </div>
-      </div>
-
-      <div class="CommentsList" id="commentsList"></div>
+      </a>
     </section>
-  </main>
 
-  <script>
-    const SUPABASE_URL = "https://bnkkitwvxdyywrxszedf.supabase.co";
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJua2tpdHd2eGR5eXdyeHN6ZWRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM4MTAwMjksImV4cCI6MjA5OTM4NjAyOX0.SZrDrnHi0N_wErr2U3enY0Y97L2HHxzZSF0dhiWegwo";
-    const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const ARTICLE_SLUG = "LAWSUIT003";
+    <!-- Lower Section: News Reports -->
+    <section class="ReportsSection">
+      <h2 class="ReportsHeading">NEWS REPORTS</h2>
 
-    let currentUser = null;
-    let currentProfile = null;
+      <div class="ReportsGrid">
+        <!-- 1. LAWSUIT001 -->
+        <a href="Reports/LAWSUIT001/" class="Card">
+          <div class="DocThumbnail">
+            <div class="DocThumbnailHeader">Channel Six News Corp. &bull; Legal</div>
+            <div class="DocThumbnailTitle">LETTER OF INTENT TO SUE: PYROWH CORP / NBTF</div>
+            <div class="DocThumbnailLines">
+              <div class="DocThumbnailLine" style="width: 85%;"></div>
+              <div class="DocThumbnailLine" style="width: 100%;"></div>
+              <div class="DocThumbnailLine" style="width: 70%;"></div>
+            </div>
+            <div class="DocThumbnailFooter">
+              <span>Demand: $5,000,000 USD</span>
+              <span>Sept 30, 2026</span>
+            </div>
+          </div>
+          <div class="Card-Text">
+            <h2 class="Card-Title">Notice of Intent to Initiate Legal Proceedings</h2>
+            <p class="Card-Subtitle">Channel Six News Corp. formally demands compensation over NBTF facility human rights concerns.</p>
+          </div>
+        </a>
 
-    function getClientId() {
-      let id = localStorage.getItem('c6_client_id');
-      if (!id) {
-        id = 'anon_' + Math.random().toString(36).substring(2, 15);
-        localStorage.setItem('c6_client_id', id);
-      }
-      return id;
-    }
+        <!-- 2. Interview 003: Special Task Force -->
+        <a href="Reports/interview003/" class="Card">
+          <img class="Card-Image" src="Reports/interview003/interview003.png" alt="STF [REDACTED] Interview" />
+          <div class="Card-Text">
+            <h2 class="Card-Title">An interview with the NBTF: STF [REDACTED]</h2>
+            <p class="Card-Subtitle">Special Task Force operative on core defense, raids, and radiation safety.</p>
+          </div>
+        </a>
 
-    async function init() {
-      const { data: { session } } = await client.auth.getSession();
-      const userHeader = document.getElementById('commentUserHeader');
-      const submitBtn = document.getElementById('postCommentBtn');
+        <!-- 3. Interview 002: Facility Director -->
+        <a href="Reports/interview002/" class="Card">
+          <img class="Card-Image" src="Reports/interview002/interview002.png" alt="Facility Director Interview" />
+          <div class="Card-Text">
+            <h2 class="Card-Title">An interview with the NBTF: Their story</h2>
+            <p class="Card-Subtitle">The Facility Director speaks on peace, public perception, and continuing research.</p>
+          </div>
+        </a>
 
-      if (session && session.user) {
-        currentUser = session.user;
-        const { data: profile } = await client.from('c6_profiles').select('*').eq('id', currentUser.id).maybeSingle();
-        
-        let username = profile?.username || currentUser.user_metadata?.display_name || 'BushDev';
-        currentProfile = { username };
+        <!-- 4. Interview 001: The Rebellion -->
+        <a href="Reports/interview001/" class="Card">
+          <img class="Card-Image" src="Reports/interview001/interview_001.png" alt="Rebellion Interview" />
+          <div class="Card-Text">
+            <h2 class="Card-Title">An interview with the rebellion: are they that bad?</h2>
+            <p class="Card-Subtitle">Channel Six News spoke with Maximus about origins and motives.</p>
+          </div>
+        </a>
 
-        if (!profile) {
-          try {
-            await client.from('c6_profiles').upsert([{ id: currentUser.id, username }]);
-          } catch (e) {
-            console.error('Could not auto-save profile:', e);
-          }
-        }
+        <!-- 5. Protester 001: Field Report -->
+        <a href="Reports/Protester001/" class="Card">
+          <img class="Card-Image" src="card2.png" alt="Protesters raid and annex NBTF" />
+          <div class="Card-Text">
+            <h2 class="Card-Title">Protesters raid and annex NBTF</h2>
+            <p class="Card-Subtitle">A story of how a group of protesters raided the NBTF facility.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </div>
 
-        userHeader.innerHTML = '';
-        const dot = document.createElement('div');
-        dot.className = 'AvatarDot';
-        dot.textContent = currentProfile.username.slice(0, 2).toUpperCase();
-
-        const label = document.createElement('span');
-        label.textContent = 'Commenting as ';
-        const strong = document.createElement('strong');
-        strong.textContent = currentProfile.username;
-        label.appendChild(strong);
-
-        userHeader.appendChild(dot);
-        userHeader.appendChild(label);
-      } else {
-        userHeader.innerHTML = `
-          <span><a href="/SignIn/" style="color:#2563EB;font-weight:600;text-decoration:none;">Sign in</a> to join the conversation</span>
-        `;
-        submitBtn.textContent = 'Sign In to Comment';
-        submitBtn.onclick = () => { window.location.href = '/SignIn/'; };
-      }
-
-      await loadComments();
-      await loadReactions();
-    }
-
-    async function loadComments() {
-      const { data: comments } = await client
-        .from('c6_comments')
-        .select('*')
-        .eq('article_slug', ARTICLE_SLUG)
-        .order('created_at', { ascending: false });
-
-      document.getElementById('commentCount').textContent = `(${comments ? comments.length : 0})`;
-      const list = document.getElementById('commentsList');
-      list.innerHTML = '';
-
-      if (comments && comments.length > 0) {
-        comments.forEach(c => {
-          const item = document.createElement('div');
-          item.className = 'CommentItem';
-
-          const header = document.createElement('div');
-          header.className = 'CommentHeader';
-
-          const usernameSpan = document.createElement('span');
-          usernameSpan.className = 'CommentUsername';
-          usernameSpan.textContent = c.username;
-
-          const dateSpan = document.createElement('span');
-          dateSpan.textContent = new Date(c.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-
-          header.appendChild(usernameSpan);
-          header.appendChild(dateSpan);
-
-          const body = document.createElement('p');
-          body.className = 'CommentBody';
-          body.textContent = c.content;
-
-          item.appendChild(header);
-          item.appendChild(body);
-          list.appendChild(item);
-        });
-      }
-    }
-
-    document.getElementById('postCommentBtn').addEventListener('click', async () => {
-      if (!currentUser) return;
-      const textarea = document.getElementById('commentInput');
-      const content = textarea.value.trim();
-      if (!content) return;
-
-      await client.from('c6_comments').insert([{
-        article_slug: ARTICLE_SLUG,
-        user_id: currentUser.id,
-        username: currentProfile.username,
-        content: content
-      }]);
-
-      textarea.value = '';
-      await loadComments();
-    });
-
-    async function loadReactions() {
-      const { data } = await client.from('c6_reactions').select('reaction_type, user_id, client_id').eq('article_slug', ARTICLE_SLUG);
-      const likes = data ? data.filter(r => r.reaction_type === 'like').length : 0;
-      const dislikes = data ? data.filter(r => r.reaction_type === 'dislike').length : 0;
-      
-      const likeBtn = document.getElementById('likeBtn');
-      const dislikeBtn = document.getElementById('dislikeBtn');
-      likeBtn.querySelector('span').textContent = `${likes} Likes`;
-      dislikeBtn.querySelector('span').textContent = `${dislikes} Dislikes`;
-
-      const cid = getClientId();
-      const myReaction = data?.find(r => (currentUser && r.user_id === currentUser.id) || (!currentUser && r.client_id === cid));
-      likeBtn.classList.toggle('active', myReaction?.reaction_type === 'like');
-      dislikeBtn.classList.toggle('active', myReaction?.reaction_type === 'dislike');
-    }
-
-    async function sendReaction(type) {
-      const cid = getClientId();
-      const payload = {
-        article_slug: ARTICLE_SLUG,
-        reaction_type: type,
-        user_id: currentUser ? currentUser.id : null,
-        client_id: currentUser ? null : cid
-      };
-
-      await client.from('c6_reactions').upsert(payload, {
-        onConflict: currentUser ? 'article_slug, user_id' : 'article_slug, client_id'
-      });
-      await loadReactions();
-    }
-
-    document.getElementById('likeBtn').addEventListener('click', () => sendReaction('like'));
-    document.getElementById('dislikeBtn').addEventListener('click', () => sendReaction('dislike'));
-
-    init();
-  </script>
+  <footer class="SiteFooter">
+    <div class="SiteFooterInner">
+      <span><strong>Channel Six News</strong> &copy; 2026</span>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="https://bush.is-a.dev/contact.html">Contact</a>
+        <a href="/SignIn/">Sign In</a>
+      </nav>
+      <span class="SiteFooterNote">Channel Six News is a fictional newsroom. All people, companies and events are part of a story world created by BushDev.</span>
+    </div>
+  </footer>
 </body>
 </html>
